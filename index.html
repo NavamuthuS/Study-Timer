@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus — Pomodoro Timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="desk">
+
+    <header class="desk__head">
+      <p class="eyebrow">Study Session</p>
+      <h1 class="title"><em>Focus</em> Timer</h1>
+    </header>
+
+    <!-- Top toolbar: theme toggle + sound toggle -->
+    <div class="toolbar">
+      <button class="toolbar__btn" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle theme (T)">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <button class="toolbar__btn" id="soundToggle" aria-label="Toggle sound" title="Toggle sound (M)">
+        <svg id="soundIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+      </button>
+      <button class="toolbar__btn" id="statsToggle" aria-label="View weekly stats" title="Weekly stats">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+      </button>
+      <button class="toolbar__btn" id="settingsToggle" aria-label="Custom durations" title="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Task name input -->
+    <div class="task-input-wrap">
+      <input
+        class="task-input"
+        id="taskInput"
+        type="text"
+        placeholder="What are you working on?"
+        maxlength="60"
+        aria-label="Task name"
+      />
+    </div>
+
+    <!-- Mode switch -->
+    <section class="mode-switch" id="modeSwitch" role="group" aria-label="Timer mode">
+      <button class="mode-switch__btn is-active" data-mode="focus">Focus</button>
+      <button class="mode-switch__btn" data-mode="short">Short Break</button>
+      <button class="mode-switch__btn" data-mode="long">Long Break</button>
+    </section>
+
+    <!-- Glowing dial -->
+    <div class="dial" id="dial">
+      <svg class="dial__ring" viewBox="0 0 240 240" aria-hidden="true">
+        <circle class="dial__track" cx="120" cy="120" r="106" />
+        <circle class="dial__progress" id="dialProgress" cx="120" cy="120" r="106" />
+      </svg>
+      <div class="dial__center">
+        <span class="dial__time" id="timeDisplay" aria-live="off">25:00</span>
+        <span class="dial__label" id="statusLabel">Ready to focus</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="controls__btn controls__btn--ghost" id="resetBtn" aria-label="Reset timer (R)">Reset</button>
+      <button class="controls__btn controls__btn--primary" id="startPauseBtn" aria-label="Start or pause timer (Space)">Start</button>
+      <button class="controls__btn controls__btn--ghost" id="skipBtn" aria-label="Skip to next session">Skip</button>
+    </div>
+
+    <!-- Auto-start toggle -->
+    <div class="autostart-row">
+      <label class="toggle-label" for="autoStartToggle">
+        <span class="toggle-label__text">Auto-start next session</span>
+        <span class="toggle-wrap">
+          <input type="checkbox" id="autoStartToggle" role="switch" aria-checked="false" />
+          <span class="toggle-track"></span>
+        </span>
+      </label>
+    </div>
+
+    <!-- Motivational quote -->
+    <div class="quote-wrap" id="quoteWrap">
+      <p class="quote" id="quoteText"></p>
+    </div>
+
+    <!-- Session dots -->
+    <footer class="sessions">
+      <p class="sessions__caption">Today's sessions</p>
+      <div class="sessions__dots" id="sessionDots" role="list" aria-label="Completed sessions today"></div>
+    </footer>
+
+    <!-- Keyboard shortcuts hint -->
+    <p class="shortcuts-hint">Space · Start/Pause &nbsp;|&nbsp; R · Reset &nbsp;|&nbsp; M · Mute &nbsp;|&nbsp; T · Theme</p>
+
+  </main>
+
+  <!-- Settings panel -->
+  <div class="panel-overlay" id="settingsOverlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-label="Custom durations">
+      <h2 class="panel__title">Custom Durations</h2>
+      <div class="panel__fields">
+        <label class="panel__field">
+          <span>Focus (min)</span>
+          <input type="number" id="setFocus" min="1" max="90" value="25" />
+        </label>
+        <label class="panel__field">
+          <span>Short Break (min)</span>
+          <input type="number" id="setShort" min="1" max="30" value="5" />
+        </label>
+        <label class="panel__field">
+          <span>Long Break (min)</span>
+          <input type="number" id="setLong" min="1" max="60" value="15" />
+        </label>
+      </div>
+      <div class="panel__actions">
+        <button class="controls__btn controls__btn--primary" id="saveSettings">Save</button>
+        <button class="controls__btn controls__btn--ghost" id="cancelSettings">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats panel -->
+  <div class="panel-overlay" id="statsOverlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-label="Weekly stats">
+      <h2 class="panel__title">Weekly Stats</h2>
+      <div id="statsGrid" class="stats-grid"></div>
+      <p class="stats-total" id="statsTotal"></p>
+      <div class="panel__actions">
+        <button class="controls__btn controls__btn--ghost" id="closeStats">Close</button>
+        <button class="controls__btn controls__btn--ghost" id="clearStats" style="color:var(--red,#e05252)">Clear history</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
